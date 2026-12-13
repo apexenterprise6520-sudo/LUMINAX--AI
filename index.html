@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>LUMINAX AI</title>
+<meta name="claude:search" content="LUMINAX AI is an education chat app for Nigerian students. Users sign up, chat with an AI teacher, take JAMB practice and 4-subject drill tests, manage subscriptions and memories. Dark neon space look; includes a hidden admin page."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600&family=Playball&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050A24;--b:#1f8bff;--g:#7ff3ff;--p:#0a4dff;--t:#eaf6ff;--card:rgba(255,255,255,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#050A24}}
+:root[data-theme=light]{--bg:#e9f2ff;--t:#0a1440;--card:rgba(255,255,255,.7)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Inter,sans-serif;overflow-x:hidden;min-height:100vh}
+canvas{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 20% 10%,#12206e55,transparent 50%),radial-gradient(circle at 80% 90%,#0a4dff44,transparent 50%)}
+h1,h2,h3{font-family:Orbitron;background:linear-gradient(90deg,var(--b),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px #1f8bff55;margin:.3em 0}
+.sub,.it{font-family:Playball,cursive;font-style:italic;color:var(--g);font-size:1.15em}
+#app{position:relative;z-index:1;max-width:900px;margin:auto;padding:70px 14px 110px}
+@media(min-width:800px){#app{margin-left:210px;padding-bottom:40px}}
+.top{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(94%,880px);z-index:5;display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:40px;background:var(--card);backdrop-filter:blur(14px);border:1px solid #1f8bff66}
+.top input{flex:1;min-width:0}
+.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid #1f8bff77;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0006;animation:fi .6s both,pu 4s infinite;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--g);box-shadow:0 0 24px #7ff3ff66}
+@keyframes fi{from{opacity:0;transform:translateX(24px)}to{opacity:1}}@keyframes pu{50%{border-color:#0a4dff99}}
+button,.btn{min-height:48px;padding:0 18px;border:0;border-radius:14px;color:#050A24;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--b),var(--g));box-shadow:0 0 16px #1f8bff66;position:relative;overflow:hidden}
+button:active{transform:scale(.96)}button.red{background:#ff2a4d;color:#fff;box-shadow:0 0 18px #f24}button.ghost{background:transparent;color:var(--t);border:1px solid var(--b)}
+input,select,textarea{min-height:48px;width:100%;padding:10px 14px;border-radius:14px;border:1px solid #1f8bff66;background:#0008;color:#fff;font:inherit;margin:5px 0}
+input:focus{box-shadow:0 0 14px var(--b);outline:0}
+.dock{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(96%,560px);z-index:5;display:flex;justify-content:space-around;padding:6px;border-radius:30px;background:#0a143ccc;backdrop-filter:blur(16px);border:1px solid #1f8bff66}
+.dock a{min-width:44px;min-height:48px;text-align:center;font-size:9px;color:#9bb;text-decoration:none;display:flex;flex-direction:column;justify-content:center;cursor:pointer}.dock a b{font-size:19px}
+.dock a.on{color:var(--g);text-shadow:0 0 10px var(--g);animation:bo .5s}@keyframes bo{50%{transform:translateY(-8px)}}
+@media(min-width:800px){.dock{left:10px;top:80px;bottom:auto;transform:none;width:180px;flex-direction:column;border-radius:20px}.dock a{flex-direction:row;gap:8px;font-size:13px;align-items:center;justify-content:flex-start;padding-left:10px}}
+.bar{height:12px;border-radius:9px;background:#0006;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--g));box-shadow:0 0 12px var(--g);transition:width 1s}
+.msg{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:86%;white-space:pre-wrap;word-wrap:break-word}.me{margin-left:auto;background:linear-gradient(90deg,#7ff3ff,#1fb7ff);color:#111}.ai{background:#ffffff1c;border:1px solid var(--b)}
+.wm{position:fixed;right:8px;bottom:2px;font-size:10px;opacity:.6;z-index:6;pointer-events:none;text-align:right}
+.spin{width:34px;height:34px;border:4px solid #1f8bff33;border-top-color:var(--g);border-radius:50%;animation:sp 1s linear infinite;margin:6px auto}@keyframes sp{to{transform:rotate(360deg)}}
+#load{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s,transform 1s}
+.ring{position:absolute;width:120px;height:120px;border:2px solid var(--b);border-radius:50%;animation:ex 2s infinite}@keyframes ex{to{transform:scale(4);opacity:0}}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#ffffff14;color:var(--t);border:1px solid #1f8bff55;box-shadow:none}.opt.ok{background:#0a6;color:#fff}.opt.no{background:#c23;color:#fff}
+.small{font-size:12px;opacity:.7}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.big{font-family:Orbitron;font-size:2.4em;color:var(--g)}
+table{width:100%;font-size:12px;display:block;overflow-x:auto}td,th{padding:4px 8px;text-align:left;white-space:nowrap}.warn{background:#f23;color:#fff;padding:10px;border-radius:12px}
+.orb{width:180px;height:180px;margin:20px auto;border-radius:50%;background:radial-gradient(#7ff3ff88,#1f8bff33,transparent);border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:70px;animation:pu2 2s infinite}@keyframes pu2{50%{transform:scale(1.08);box-shadow:0 0 50px var(--b)}}
+</style>
+<style>
+:root{--bg:#000510;--b:#1f8bff;--g:#7ff3ff;--p:#0a4dff;--card:rgba(0,20,50,.55)}
+canvas{background:radial-gradient(circle at 15% 0,#0a2a6a66,transparent 55%),radial-gradient(circle at 95% 100%,#0066ff33,transparent 50%),#00030a}
+body::after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;background:repeating-linear-gradient(0deg,#7ff3ff07 0 1px,transparent 1px 3px)}
+h1,h2,h3{text-transform:uppercase;letter-spacing:2px}
+.sub,.it{font-family:Orbitron,sans-serif;font-style:normal;font-size:.72em;letter-spacing:3px;text-transform:uppercase;color:var(--g);text-shadow:0 0 8px #1f8bff}
+.card{border-radius:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));border:1px solid #1f8bff99;background:linear-gradient(135deg,#00183acc,#00050fcc);box-shadow:inset 0 0 30px #1f8bff22;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;width:34px;height:2px;background:var(--g);box-shadow:0 0 10px var(--g)}
+button,.btn{border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:linear-gradient(90deg,#0a4dff,#1fb7ff,#7ff3ff);color:#001;font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+button.ghost{background:#001a3a;color:var(--g)}button.red{background:#ff2a4d;color:#fff}
+input,select,textarea{border-radius:0;border:1px solid #1f8bff88;border-left:3px solid var(--g);background:#00081acc}
+.top{border-radius:0;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.dock{border-radius:6px;border-color:#1f8bff99;box-shadow:0 0 22px #1f8bff55}
+.msg{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.bar{border-radius:0;border:1px solid #1f8bff66}.bar i{box-shadow:0 0 14px var(--g)}
+.orb{background:radial-gradient(#7ff3ff55,#1f8bff22,transparent);border-color:var(--g)}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="load"><div class="ring"></div><div class="ring" style="animation-delay:1s"></div>
+<svg id="lg" style="animation:pu2 2s infinite;filter:drop-shadow(0 0 14px #1f8bff)" width="110" height="110" viewBox="0 0 100 100"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset="1" stop-color="#9ff7ff"/></linearGradient></defs><polygon points="50,5 90,27 90,73 50,95 10,73 10,27" fill="#000a1c" stroke="url(#lgA)" stroke-width="3"/><path d="M34 28V62H62M34 44H48M62 62V50" fill="none" stroke="url(#lgA)" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="28" r="4" fill="#9ff7ff"/><circle cx="62" cy="50" r="4" fill="#9ff7ff"/><circle cx="48" cy="44" r="3" fill="#9ff7ff"/><circle cx="50" cy="50" r="44" fill="none" stroke="#1f8bff" stroke-opacity=".5" stroke-dasharray="3 6"/></svg>
+<h2>LUMINAX AI</h2><div class="sub" id="lt">Initializing LUMINAX...</div><div class="bar" style="width:70%;margin-top:14px"><i id="lb" style="width:0"></i></div></div>
+<div id="app"></div><div class="wm" id="wm">@apex_enterprise</div>
+<script>
+const E={KEY:window.ENV_JSONBIN_KEY||"",BIN:window.ENV_JSONBIN_BIN_ID||"",GROQ:window.ENV_GROQ_KEY||""}; // set these at deploy time; never hardcode
+const live=!!(E.KEY&&E.BIN),$=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PL={N:{n:'Normal',price:2500,c:60,v:10,p:20,w:200,mt:566},P:{n:'Premium',price:5000,c:120,v:20,p:40,w:400,mt:1132}};
+const SUBJ=['English','Mathematics','Biology','Chemistry','Physics','Economics','Government','Literature','Commerce','Financial Accounting','Geography','Agricultural Science','CRS','IRS','Computer Studies','History'];
+const QB=[ // 10 test questions
+['English','Choose the word closest in meaning to "benevolent".',['Kind','Cruel','Lazy','Proud'],0,'Benevolent means well-meaning and kind.'],
+['English','Pick the correct sentence.',['She don\'t like rice.','She doesn\'t like rice.','She not like rice.','She no likes rice.'],1,'With "she", use "doesn\'t".'],
+['English','The plural of "child" is?',['Childs','Childrens','Children','Childes'],2,'Irregular plural: children.'],
+['English','Antonym of "scarce":',['Rare','Plentiful','Small','Weak'],1,'Scarce = few; plentiful = many.'],
+['Mathematics','Solve 2x + 6 = 14.',['x=2','x=4','x=6','x=10'],1,'2x=8, so x=4.'],
+['Mathematics','What is 15% of 200?',['20','25','30','35'],2,'0.15 × 200 = 30.'],
+['Mathematics','Simplify 3² × 2³.',['36','72','48','24'],1,'9 × 8 = 72.'],
+['Biology','The powerhouse of the cell is the:',['Nucleus','Ribosome','Mitochondrion','Vacuole'],2,'Mitochondria release energy (ATP) in respiration.'],
+['Biology','Which gas do plants take in for photosynthesis?',['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],1,'CO₂ + water + light → glucose + oxygen.'],
+['Biology','Blood is pumped by the:',['Liver','Kidney','Heart','Lung'],2,'The heart pumps blood round the body.']];
+const ENGQ=`Nearest in meaning to "abundant":|plentiful|scarce|tiny|costly|Abundant means existing in large quantity.
+The thief was apprehended. Nearest in meaning to "apprehended":|arrested|released|chased|injured|Apprehended means caught or arrested.
+She is a meticulous worker. Nearest in meaning to "meticulous":|very careful|careless|quick|loud|Meticulous means paying great attention to detail.
+He gave a candid opinion. Nearest in meaning to "candid":|frank|secretive|rude|shy|Candid means open and honest.
+The method is now obsolete. Nearest in meaning to "obsolete":|outdated|modern|useful|strange|Obsolete means no longer in use.
+The old man's voice was feeble. Nearest in meaning to "feeble":|weak|strong|rich|calm|Feeble means lacking strength.
+The new law will mitigate the problem. Nearest in meaning to "mitigate":|reduce the severity of|worsen|ignore|repeat|Mitigate means to make less severe.
+His answer was ambiguous. Nearest in meaning to "ambiguous":|open to more than one meaning|clear|false|simple|Ambiguous means unclear because it can be read in more than one way.
+Opposite in meaning to "generous":|stingy|kind|rich|loud|Generous means giving freely; stingy is the opposite.
+Opposite in meaning to "expand":|shrink|enlarge|grow|extend|To expand is to get bigger; to shrink is to get smaller.
+Opposite in meaning to "victory":|defeat|battle|prize|joy|Victory means winning; defeat means losing.
+Opposite in meaning to "transparent":|opaque|clear|thin|bright|Transparent means see-through; opaque means not see-through.
+Opposite in meaning to "ancient":|modern|old|historic|rare|Ancient means very old; modern means recent.
+Opposite in meaning to "hostile":|friendly|angry|fierce|rude|Hostile means unfriendly.
+Opposite in meaning to "optimistic":|pessimistic|hopeful|cheerful|active|An optimist expects good things; a pessimist expects bad things.
+Opposite in meaning to "permanent":|temporary|lasting|solid|fixed|Permanent means lasting for ever.
+Mathematics ___ my favourite subject.|is|are|were|have been|Names of subjects ending in "s" take a singular verb.
+One of the students ___ absent.|is|are|were|have|The subject is "One", which is singular.
+The police ___ searching for the missing child.|are|is|was|has been|"Police" is a plural noun.
+Either Musa or his brothers ___ coming.|are|is|was|has been|The verb agrees with the nearer subject, "brothers".
+A number of students ___ absent today.|were|was|is|has been|"A number of" takes a plural verb.
+The number of applicants ___ increasing.|is|are|were|have been|"The number of" takes a singular verb.
+Neither of the answers ___ correct.|is|are|were|have been|"Neither" takes a singular verb.
+By next year, she ___ her degree.|will have completed|completes|completed|is completing|Future perfect is used for an action finished before a future time.
+I ___ him since 2015.|have known|know|knew|am knowing|"Since" needs the present perfect tense.
+When I arrived, the film ___.|had already started|already started|has already started|was already start|Past perfect shows the earlier of two past actions.
+If I ___ rich, I would buy a car.|were|am|was|will be|The unreal condition uses "were".
+Hardly had he sat down ___ the phone rang.|when|than|then|while|"Hardly" pairs with "when".
+I wish I ___ the answer.|knew|know|known|knowing|"Wish" about the present takes the past tense.
+She is good ___ Mathematics.|at|in|on|with|The correct phrase is "good at".
+He is married ___ a doctor.|to|with|by|for|The correct phrase is "married to".
+The boy was accused ___ stealing.|of|for|with|on|The correct phrase is "accused of".
+I prefer tea ___ coffee.|to|than|over|from|"Prefer" takes "to".
+She apologised ___ being late.|for|about|at|of|The correct phrase is "apologise for".
+The meeting was put ___ till Friday.|off|out|away|down|"Put off" means postpone.
+He is afraid ___ snakes.|of|from|at|by|The correct phrase is "afraid of".
+She congratulated me ___ my success.|on|for|at|with|The correct phrase is "congratulate on".
+"To spill the beans" means:|to reveal a secret|to waste food|to cook|to fail|It is an idiom for revealing a secret.
+"A blessing in disguise" means:|a good thing that seemed bad at first|a curse|a costume|a prayer|It is something good that first looked unlucky.
+"To bite the bullet" means:|to face a hard situation bravely|to eat quickly|to shoot|to quarrel|It means to endure something unpleasant.
+"Once in a blue moon" means:|very rarely|very often|at night|never|It describes something that seldom happens.
+"To burn the midnight oil" means:|to work late into the night|to waste fuel|to cook|to sleep early|It means studying or working late.
+"To beat about the bush" means:|to avoid the main point|to hunt|to clear land|to fight|It means to talk without getting to the point.
+"He has a green thumb" means he:|is good at gardening|is jealous|is sick|is lucky|It describes a person who grows plants well.
+"I am feeling under the weather" means:|I am slightly ill|I am outside|I am cold|I am happy|It is an idiom for feeling unwell.
+"Lagos is a jungle" is an example of:|metaphor|simile|irony|alliteration|It compares directly without "like" or "as".
+"As brave as a lion" is an example of:|simile|metaphor|pun|personification|It compares using "as".
+"A silent roar" is an example of:|oxymoron|simile|apostrophe|hyperbole|It joins two opposite ideas.
+"I have told you a million times" is:|hyperbole|understatement|irony|a pun|It is a deliberate exaggeration.
+"O Death, where is thy sting?" uses:|apostrophe|simile|irony|litotes|It addresses an absent or abstract thing directly.
+Saying "Thank you for the wonderful meal" after a terrible meal is:|irony|simile|metaphor|a pun|Irony says the opposite of what is meant.
+Which word has the same vowel sound as "boot"?|fruit|put|foot|cut|"Fruit" has the long /uː/ sound.
+Which word is stressed on the second syllable?|begin|table|mother|pretty|"Be-GIN" has stress on the second syllable.
+Which word rhymes with "light"?|bite|lit|late|let|"Bite" ends with the same sound.
+Which word has a silent "b"?|climb|bat|bus|bell|The "b" in "climb" is silent.
+Which word has the sound /ʃ/ as in "ship"?|nation|chair|sing|cake|The "ti" in "nation" sounds /ʃ/.
+Choose the correct sentence:|Her advice was useful.|Her advices were useful.|Her advice were useful.|Her advices was useful.|"Advice" is uncountable and singular.
+He gave me ___ information.|some|an|many|a|"Information" is uncountable, so it takes "some".
+Choose the correct sentence:|The reason he failed is that he did not study.|The reason he failed is because he did not study.|The reason he failed is that because he did not study.|The reason he failed was because of not study.|"The reason is that" is standard; "because" repeats the idea.
+Choose the correct sentence:|She is the taller of the two girls.|She is the tallest of the two girls.|She is more taller of the two girls.|She is most tall of the two girls.|Compare two things with the comparative "taller".
+Choose the correct sentence:|Between you and me, it is a secret.|Between you and I, it is a secret.|Between I and you, it is a secret.|Among you and I, it is a secret.|After a preposition use the object form "me".
+"The teacher marked the scripts." In the passive voice:|The scripts were marked by the teacher.|The scripts are marked by the teacher.|The scripts have marked the teacher.|The scripts was marked by the teacher.|Past passive uses "were/was + past participle".
+The plural of "criterion" is:|criteria|criterions|criterias|criterium|"Criteria" is the plural of "criterion".
+Choose the correct sentence:|She sings beautifully.|She sings beautiful.|She sings more beautiful.|She sings beauty.|An adverb "beautifully" modifies the verb.
+Which is a complex sentence?|Because it rained, we stayed indoors.|He came and I left.|Come here.|He ran and jumped.|It has a main clause and a dependent clause.
+I look forward to ___ you.|seeing|see|saw|seen|"To" here is a preposition, so use the -ing form.`;
+ENGQ.split("\n").forEach(l=>{const p=l.split("|"),o=p.slice(1,5),c=o[0];o.sort(()=>Math.random()-.5);QB.push(["English",p[0],o,o.indexOf(c),p[5]])});
+const TERMS=["LUMINAX is a learning app for Nigerian students, established by S.N.E.C Institution.","Register with your real full name, school, class and one active phone number.","One phone number can have one active subscription at a time.","Paid plans: Normal ₦2,500 and Premium ₦5,000, each lasting 30 days.","Normal: 60 chats, 200 words per answer, 10 voice notes, 20 pictures per 30 days.","Premium: 120 chats, 400 words per answer, 20 voice notes, 40 pictures per 30 days.","Your plan starts on payment and ends after 30 days.","If you finish everything early, buy an Extra Pack (₦500 = 10 chats) or wait for renewal; no new full plan until the 30 days end.","Unused chats, voice notes and pictures do not carry over; early renewal removes old balance.","On renewal, counters reset to zero; they do not add.","You cannot hold Normal and Premium together on one number.","Upgrading to Premium cancels Normal immediately; Premium starts from zero.","All payments are final; no refund once started, except if LUMINAX fails for more than 7 days.","Answers are limited to 200 words (Normal) or 400 words (Premium). Say 'continue' for more.","Saying 'continue' counts as a new chat, voice note or picture.","Voice replies share the same word limits and cut off at the limit.","LUMINAX does not support video. 0 video on all plans.","Pictures are compressed under 800kb before being sent to Groq.","LUMINAX cannot generate or draw pictures; it can read and explain pictures you send.","LUMINAX is a teacher, not a cheating tool. Do your own work.","Do not send personal information, passwords or bank details.","No bad pictures, abuse or bullying; accounts may be blocked without refund.","No fake numbers, multiple accounts, bots or spam; accounts may be blocked without refund.","General school questions may be cached on your phone; personal questions, pictures and voice are not saved.","Your data is stored for now on your phone; S.N.E.C does not sell your data.","LUMINAX may be slow due to network or traffic; do not double tap.","LUMINAX can be wrong; check with your teacher or textbook. S.N.E.C is not responsible for exam failure.","S.N.E.C may change prices, limits or features; you will be told before renewal.","S.N.E.C may pause or block accounts that break these terms, without refund.","By paying you agree to all terms above.","Extra Pack: ₦500 for 10 extra chats (200 words Normal / 400 Premium); expires with your 30 days and does not extend them."];
+let D={users:[]},me=null,page='home',chat=[],busy=false,dismissed=false,drill=null,prac=null,tick;
+// ---------- DB ----------
+async function load(){try{if(live){const r=await fetch(`https://api.jsonbin.io/v3/b/${E.BIN}/latest`,{headers:{'X-Master-Key':E.KEY}});D=(await r.json()).record}else D=JSON.parse(localStorage.getItem('lx_demo')||'{"users":[]}')}catch(e){toast('Network is slow, please try again.')}
+D.users=D.users||[];D.tokenUsage=D.tokenUsage||[];D.cache=D.cache||[];D.settings=D.settings||{inputLimit:5000000,outputLimit:5000000}}
+async function save(){try{if(live)await fetch(`https://api.jsonbin.io/v3/b/${E.BIN}`,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':E.KEY},body:JSON.stringify(D)});else localStorage.setItem('lx_demo',JSON.stringify(D))}catch(e){toast('Network is slow, please try again.')}}
+function toast(m){alert(m)}
+// ---------- loader & bg ----------
+(function(){const c=$('#cv'),x=c.getContext('2d');let W,H,T=[];const g=44,D8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1]];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;T=[];for(let i=0;i<Math.max(16,W/32);i++){let px=(Math.random()*W/g|0)*g,py=(Math.random()*H/g|0)*g,pts=[[px,py]];for(let k=0;k<7;k++){const d=D8[Math.random()*7|0],l=(1+Math.random()*3|0)*g;px+=d[0]*l;py+=d[1]*l;pts.push([px,py])}T.push({pts,t:Math.random(),s:.0015+Math.random()*.004})}}rs();addEventListener('resize',rs);
+(function f(){x.clearRect(0,0,W,H);x.lineWidth=1.4;T.forEach(r=>{x.strokeStyle='rgba(80,190,255,.22)';x.shadowBlur=0;x.beginPath();r.pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();r.pts.forEach((p,i)=>{if(i%2==0){x.strokeStyle='rgba(127,243,255,.5)';x.beginPath();x.arc(p[0],p[1],4,0,7);x.stroke()}});
+r.t=(r.t+r.s)%1;const n=r.pts.length-1,k=Math.min(n-1,r.t*n|0),fr=r.t*n-k,a=r.pts[k],b=r.pts[k+1],px=a[0]+(b[0]-a[0])*fr,py=a[1]+(b[1]-a[1])*fr;x.fillStyle='#9ff7ff';x.shadowBlur=14;x.shadowColor='#1fb7ff';x.beginPath();x.arc(px,py,2.6,0,7);x.fill()});requestAnimationFrame(f)})()})();
+async function boot(){const T=['Initializing LUMINAX...','Connecting Neural Core...','Welcome To Tomorrow...'];for(let i=0;i<=100;i+=2){$('#lb').style.width=i+'%';$('#lt').textContent=T[Math.min(2,i/34|0)];await sleep(60)}
+$('#load').style.opacity=0;$('#load').style.transform='scale(2)';setTimeout(()=>$('#load').remove(),1000);await load();const e=sessionStorage.getItem('lx_me');me=D.users.find(u=>u.email===e)||null;route()}
+addEventListener('hashchange',route);
+// ---------- helpers ----------
+const first=()=>(me.name||'Student').split(' ')[0];
+const active=u=>u.plan&&Date.now()<u.start+30*864e5;
+function chk(){if(me&&me.plan&&!active(me)){me.plan=null;me.extra=0}}
+function cd(u){const ms=u.start+30*864e5-Date.now();if(ms<=0)return'Expired';return`${ms/864e5|0} Days ${ms%864e5/36e5|0} Hours ${ms%36e5/6e4|0} Mins`}
+function left(k){const p=PL[me.plan];if(!p)return 0;return k=='c'?p.c+(me.extra||0)-me.chats:k=='v'?p.v-me.voice:p.p-me.pics}
+const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
+const cost=u=>u.inputTokens*2.09/1e6+u.outputTokens*2.29/1e6;
+function nav(){const I=[['home','🏠','Home'],['chat','💬','Chat'],['voice','🎙️','Voice'],['cam','📷','Camera'],['jamb','🎓','JAMB'],['mem','🧠','Memory'],['sub','💎','Plans'],['set','⚙️','Settings']];return`<div class="dock">${I.map(i=>`<a class="${page==i[0]?'on':''}" onclick="go('${i[0]}')"><b>${i[1]}</b>${i[2]}</a>`).join('')}</div>`}
+async function go(p){page=p;if(me&&(p=='home'||p=='sub'))await sync();route()}
+function route(){clearInterval(tick);const h=location.hash;
+if(/admin/.test(h))return admin();
+if(!me)return auth();chk();render()}
+function render(){const A=$('#app');const pg={home,chat:chatP,voice,cam,jamb,mem,sub,set,terms}[page]||home;
+A.innerHTML=`<div class="top"><svg width="28" height="28" viewBox="0 0 100 100"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8bff"/><stop offset="1" stop-color="#9ff7ff"/></linearGradient></defs><polygon points="50,5 90,27 90,73 50,95 10,73 10,27" fill="#000a1c" stroke="url(#lgB)" stroke-width="3"/><path d="M34 28V62H62M34 44H48M62 62V50" fill="none" stroke="url(#lgB)" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="28" r="4" fill="#9ff7ff"/><circle cx="62" cy="50" r="4" fill="#9ff7ff"/><circle cx="48" cy="44" r="3" fill="#9ff7ff"/><circle cx="50" cy="50" r="44" fill="none" stroke="#1f8bff" stroke-opacity=".5" stroke-dasharray="3 6"/></svg><input id="sq" placeholder="Ask LUMINAX anything..." onkeydown="if(event.key=='Enter'&&this.value){window._q=this.value;go('chat')}"><span>🔥${me.streak||1}</span><span class="small">${first()}</span></div>${pg()}${nav()}`;
+tick=setInterval(()=>document.querySelectorAll('.cd').forEach(e=>e.textContent='Your subscription ends in: '+cd(me)),1000);if(page=='chat'&&window._q){const q=window._q;window._q=null;send(q)}}
+// ---------- auth ----------
+let mode='in';
+function auth(){$('#app').innerHTML=`<div class="card"><h1>LUMINAX AI</h1><div class="sub">Step Into Tomorrow. Learn Beyond Today.</div>
+${mode=='up'?'<input id="fn" placeholder="Full Name"><input id="ph" type="tel" placeholder="Number"><input id="cl" placeholder="Class (e.g. SS2)"><input id="sc" placeholder="School">':''}
+<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password">${mode=='up'?'<input id="pw2" type="password" placeholder="Confirm Password">':''}
+<div id="ld"></div><button onclick="doAuth()" style="width:100%">${mode=='up'?'Sign Up':'Login'}</button><p class="small" onclick="mode=mode=='in'?'up':'in';auth()" style="cursor:pointer">${mode=='up'?'Have an account? Login':'New here? Sign up'}</p></div>`}
+async function doAuth(){const v=i=>($('#'+i)||{}).value||'';const em=v('em').trim().toLowerCase(),pw=v('pw');$('#ld').innerHTML='<div class="spin"></div>';await load();
+if(mode=='up'){if(!v('fn')||!em||!v('ph')||!pw)return fail('Fill all fields.');if(pw!==v('pw2'))return fail('Passwords do not match.');
+if(D.users.some(u=>u.email===em||u.phone===v('ph')))return fail('Email or number already registered.');
+D.users.push({name:v('fn'),email:em,phone:v('ph'),password:pw,cls:v('cl')||'SS2',school:v('sc'),date:new Date().toISOString(),plan:null,start:0,chats:0,voice:0,pics:0,extra:0,free:3,mem:[],results:[],streak:1,lastDay:new Date().toDateString(),mood:'Friendly',voiceT:'Female',lastTopic:'',old:[]});await save()}
+const u=D.users.find(u=>u.email===em&&u.password===pw);if(!u)return fail('Wrong email or password.');me=u;sessionStorage.setItem('lx_me',em);
+const td=new Date().toDateString();if(u.lastDay!==td){u.streak=(new Date(u.lastDay).getTime()+864e5*1.5>Date.now()?(u.streak||0)+1:1);u.lastDay=td;await save()}page='home';route()}
+function fail(m){$('#ld').innerHTML=`<p style="color:#f66">${m}</p>`}
+// ---------- home ----------
+function home(){const a=active(me),p=PL[me.plan];const pr=(l,x,t)=>`<div class="small">${l}: ${t}</div><div class="bar"><i style="width:${Math.max(0,x)}%"></i></div>`;
+return`${me.lastTopic&&!dismissed?`<div class="card"><b>Welcome back ${first()}!</b> Last time we were learning ${me.lastTopic}. Do you want to continue?<div class="row"><button onclick="window._q='Continue: ${me.lastTopic.replace(/'/g,'')}';go('chat')">YES, CONTINUE</button><button class="ghost" onclick="dismissed=true;go('chat')">NO, START NEW</button></div></div>`:''}
+<div class="card"><h2>Hello ${first()} 👋</h2><div class="sub">${me.cls} • ${me.school||'LUMINAX Student'}</div></div>
+<div class="card"><h3>Continue Learning</h3><button onclick="go('chat')">Open Chat</button></div>
+<div class="card"><h3>Today's Challenge</h3><p>Try a 10-question JAMB practice round.</p><button onclick="go('jamb')">Start</button></div>
+<div class="card"><h3>Progress</h3>${pr('Chats',a?100*me.chats/p.c:0,a?`${me.chats}/${p.c}`:'—')}${pr('JAMB mocks',Math.min(100,me.results.length*20),me.results.length+' done')}</div>
+<div class="card"><h3>Subscription</h3>${a?`<p class="cd">Your subscription ends in: ${cd(me)}</p><p>${p.n} • Chats left: ${left('c')}/${p.c}</p>`:`<p>Free: JAMB only + ${me.free} test message(s) left.</p><button onclick="go('sub')">Choose a plan</button>`}</div>
+<div class="card small">Download Today's Lesson when you have WiFi, and learn offline. We are building LUMINAX App so you can learn even without data. Help us build it for you - share LUMINAX with a friend.</div>`}
+// ---------- AI core ----------
+function gate(kind){if(!active(me)){if(kind=='chat'&&me.free>0)return null;return me.plan===null&&kind=='chat'?'Your free test messages are finished. Subscribe to keep chatting.':'Chat / Voice / Camera are locked. Pay To Continue.'}
+const k={chat:'c',voice:'v',pic:'p'}[kind];if(left(k)<=0)return kind=='chat'?'You have finished your chats, wait for your renewal date. You can buy an Extra Pack (₦500 for 10 chats) in Plans.':'You have finished your '+(kind=='voice'?'voice notes':'pictures')+', wait for your renewal date.';return null}
+function use(kind){if(!active(me))me.free--;else if(kind=='chat')me.chats++;else if(kind=='voice')me.voice++;else me.pics++}
+async function ask(q,kind,img){const lock=gate(kind);if(lock)throw lock;
+if(words(q)>1000)throw'You have reached your limit for words in this chat.';
+if(/\b(generate|create|draw|make)\b.*\b(picture|image|photo|drawing)\b/i.test(q))return'I am not programmed to generate pictures, but I can read and explain any picture you send me, please send a picture or type your question';
+const p=PL[me.plan]||PL.N,clean=q.toLowerCase().replace(/\?/g,'').replace(/\s+/g,' ').trim(),cacheable=!img&&kind=='chat'&&!clean.includes(first().toLowerCase())&&!/\bmy\b|\bi am\b/.test(clean);
+const lc=JSON.parse(localStorage.getItem('lx_cache_'+me.email)||'{}');
+if(cacheable){const h=lc[clean]||(D.cache.find(c=>c.q==clean)||{}).a;if(h){use(kind);await save();return h}}
+if(busy)throw'Please wait for the current answer.';busy=true;let out;
+try{const sys=`You are LUMINAX, a kind and patient teacher for Nigerian secondary school students. Explain in simple English, short steps, Nigerian examples. Student: ${first()}, ${me.cls}; teach that exact syllabus and call them by first name. Teach methods, never give direct answers to live exam questions. Mood: ${me.mood}. Max ${p.w} words; if long say "Type NEXT for part 2." End with encouragement.`;
+const body={model:'llama-4-scout-17b-16e-instruct',temperature:.7,max_tokens:p.mt,messages:[{role:'system',content:sys},{role:'user',content:img?[{type:'text',text:q},{type:'image_url',image_url:{url:img}}]:q}]};
+if(!E.GROQ){await sleep(700);const t=`Good job, ${first()}! (Demo mode: no Groq key set.) For "${q.slice(0,60)}", start by naming what is asked, list what you know, then solve step by step. Keep going, you are doing great!`;
+out={a:t,i:Math.round((words(q)+60)*2.83),o:Math.round(words(t)*2.83)}}
+else{let r;for(let n=0;n<2;n++){r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+E.GROQ},body:JSON.stringify(body)});if(r.status!=429)break;if(n==0)await sleep(300000)}
+if(r.status==429)throw'Please wait a little, many students are asking now, try again in 10 minutes.';const j=await r.json(),a=j.choices&&j.choices[0]&&j.choices[0].message.content;if(!a)throw'Network is slow, please try again.';out={a,i:j.usage.prompt_tokens,o:j.usage.completion_tokens}}
+D.tokenUsage.push({date:new Date().toISOString(),type:kind,inputTokens:out.i,outputTokens:out.o,totalTokens:out.i+out.o});
+if(cacheable){lc[clean]=out.a;localStorage.setItem('lx_cache_'+me.email,JSON.stringify(lc));D.cache.push({q:clean,a:out.a})}
+use(kind);me.lastTopic=q.slice(0,40);await save();return out.a}
+catch(e){if(typeof e!='string'){D.tokenUsage.push({date:new Date().toISOString(),type:'error',error:String(e),inputTokens:0,outputTokens:0,totalTokens:0});localStorage.setItem('lx_failed',q);await save();throw'Network is slow, please try again.'}throw e}
+finally{busy=false}}
+// ---------- chat ----------
+function chatP(){const a=active(me);return`<div class="card"><div class="row" style="align-items:center"><div style="flex:0 0 52px;font-size:36px;filter:drop-shadow(0 0 8px gold)">👩🏽‍🏫</div><div><b>LUMINAX</b><div class="small">Mood: ${me.mood}</div></div><button onclick="newChat()">New Chat</button><button class="ghost" onclick="oldChats()">Old Chats</button></div>
+<div id="old"></div><div id="msgs">${chat.map(m=>`<div class="msg ${m.r}">${m.t}</div>`).join('')||`<div class="msg ai">Hello ${first()}! What are we learning today?</div>`}</div>
+<div class="row"><input id="ci" placeholder="Type your question..." onkeydown="if(event.key=='Enter')send()" style="flex:3"><button onclick="go('cam')" style="flex:0 0 52px">📷</button><button onclick="go('voice')" style="flex:0 0 52px">🎤</button><button onclick="send()" style="flex:0 0 70px">Send</button></div>
+<p class="small">${a?`Chats left: ${left('c')}/${PL[me.plan].c}`:`Free test messages left: ${me.free}`}</p><p class="small" style="color:#aaa">LUMINAX can make mistakes. Check important answers with your teacher or textbook, especially for exams.</p></div>`}
+async function send(pre){const i=$('#ci');const q=pre||(i&&i.value.trim());if(!q||busy)return;if(i)i.value='';chat.push({r:'me',t:q.replace(/</g,'&lt;')});drawMsgs('<div class="spin"></div>');
+try{const a=await ask(q,'chat');chat.push({r:'ai',t:a.replace(/</g,'&lt;')})}catch(e){chat.push({r:'ai',t:e})}render()}
+function drawMsgs(x){$('#msgs').innerHTML=chat.map(m=>`<div class="msg ${m.r}">${m.t}</div>`).join('')+x}
+function newChat(){if(chat.length){me.old=me.old||[];me.old.unshift(chat.slice(0,20));me.old=me.old.slice(0,10);save()}chat=[];render()}
+function oldChats(){$('#old').innerHTML=(me.old||[]).map((c,i)=>`<button class="opt" onclick="chat=me.old[${i}];render()">${(c[0]||{}).t.slice(0,40)}</button>`).join('')||'<p class="small">No old chats.</p>'}
+// ---------- voice / camera ----------
+function voice(){return`<div class="card" style="text-align:center"><div class="orb">👩🏽‍🏫</div><h3>Voice Chat</h3><div id="vt" class="card small">Tap Talk and speak…</div><div class="row"><button onclick="talk()">🎙️ Talk</button><button class="ghost" onclick="speechSynthesis.cancel()">Mute</button><button class="red" onclick="speechSynthesis.cancel();go('home')">End Call</button></div><select onchange="me.voiceT=this.value;save()">${['Female','Male','Cartoon'].map(v=>`<option ${me.voiceT==v?'selected':''}>${v}</option>`).join('')}</select><p class="small">${active(me)?`Voice left: ${left('v')}/${PL[me.plan].v}`:'Voice is locked on Free.'}</p></div>`}
+function talk(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;const lock=gate('voice');if(lock)return $('#vt').textContent=lock;if(!S)return $('#vt').textContent='Voice input is not supported on this browser.';const r=new S();r.onresult=async e=>{const q=e.results[0][0].transcript;$('#vt').innerHTML='<div class="spin"></div>';try{let a=await ask(q,'voice');a=a.split(/\s+/).slice(0,PL[me.plan].w).join(' ');$('#vt').textContent=a;const u=new SpeechSynthesisUtterance(a);u.pitch=me.voiceT=='Cartoon'?2:me.voiceT=='Male'?.6:1.1;speechSynthesis.speak(u)}catch(x){$('#vt').textContent=x}};r.start()}
+function cam(){return`<div class="card"><h3>Camera / Real Life Lab</h3><div class="card" style="border-style:dashed;text-align:center">Drag photo here<br><input type="file" id="pf" accept="image/*" capture="environment"></div>
+<select id="po"><option>Solve homework</option><option>Explain page</option><option>Mark my work</option><option>Make notes from picture</option></select><button onclick="pic()" style="width:100%">Send Picture</button><div id="pr"></div>
+<p class="small">Real Life Lab: point your camera at a boiling pot, a plant or a car and LUMINAX explains the science. Pictures only; no video.</p></div>`}
+async function pic(){const f=$('#pf').files[0];if(!f)return;if(!f.type.startsWith('image/'))return $('#pr').textContent='Pictures only. Video is not supported.';$('#pr').innerHTML='<div class="spin"></div>';
+try{const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});const c=document.createElement('canvas');let s=Math.min(1,1280/Math.max(img.width,img.height)),q=.8,d;c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);do{d=c.toDataURL('image/jpeg',q);q-=.1}while(d.length*.75>800000&&q>.1);
+const a=await ask($('#po').value+' (from my picture)','pic',d);$('#pr').innerHTML=`<div class="msg ai">${a.replace(/</g,'&lt;')}</div>`}catch(e){$('#pr').textContent=e}}
+// ---------- JAMB ----------
+function jamb(){if(prac)return pracView();if(drill)return drillView();const my=me.results.slice().reverse().map(r=>`<tr><td>${r.date}</td><td>${r.total}/400</td></tr>`).join('');
+return`<div class="card"><h2>LUMINAX JAMB BLAST</h2><div class="sub">Stepping Into Tomorrow</div><p class="small">These are JAMB-RELATED questions, not real JAMB questions. They are based on the SS1 to SS3 syllabus. If you aren't sure of an answer still confirm from a teacher or professional.</p></div>
+<div class="card"><h3>1. Practice Mode</h3><p class="small">No timer. Instant correction.</p><select id="ps">${SUBJ.map(s=>`<option>${s}</option>`).join('')}</select><button onclick="startP()" style="width:100%">Start Practice</button></div>
+<div class="card"><h3>2. JAMB Drill Mode</h3><p class="small">4 subjects (English first), 2:00:00, English 60 Qs, others 40 each. No going back.</p>${[1,2,3].map(i=>`<select id="d${i}">${SUBJ.filter(s=>s!='English').map(s=>`<option>${s}</option>`).join('')}</select>`).join('')}<button onclick="startD()" style="width:100%">Start Drill</button></div>
+<div class="card"><h3>Profile</h3><p>${me.name}<br>${me.email}<br>${me.phone}</p><table><tr><th>Date</th><th>Score</th></tr>${my||'<tr><td>No mocks yet</td></tr>'}</table></div><p class="small">@S N E C institution (Apex Enterprise) • LUMINAX JAMB BLAST • Stepping Into Tomorrow</p>`}
+const pick=(s,n)=>{const a=QB.filter(q=>q[0]==s).sort(()=>Math.random()-.5);return a.slice(0,n)}
+function startP(){const s=$('#ps').value,q=pick(s,40);if(!q.length)return alert('No test questions for '+s+' yet. Try English, Mathematics or Biology.');prac={q,i:0,a:null,sc:0};render()}
+function pracView(){const p=prac;if(p.i>=p.q.length){const s=p.sc,n=p.q.length;prac=null;return`<div class="card"><h2>Done: ${s}/${n}</h2><button onclick="go('jamb')">Back</button></div>`}const q=p.q[p.i];
+return`<div class="card"><p class="small">Q${p.i+1}/${p.q.length} • ${q[0]}</p><h3 style="font-family:Inter;-webkit-text-fill-color:var(--t)">${q[1]}</h3>${q[2].map((o,k)=>`<button class="opt ${p.a!=null?(k==q[3]?'ok':k==p.a?'no':''):''}" onclick="ansP(${k})">${'ABCD'[k]}. ${o}</button>`).join('')}${p.a!=null?`<p>💡 ${q[4]}</p><button onclick="prac.i++;prac.a=null;render()">Next</button>`:''}<button class="ghost" onclick="prac=null;render()">Exit</button></div>`}
+function ansP(k){if(prac.a!=null)return;prac.a=k;if(k==prac.q[prac.i][3])prac.sc++;render()}
+function startD(){const sel=['English',$('#d1').value,$('#d2').value,$('#d3').value];if(new Set(sel).size<4)return alert('Pick 3 different subjects after English.');
+const qs=sel.map((s,i)=>({s,n:i?40:60,q:pick(s,i?40:60)}));if(qs.some(x=>!x.q.length)&&!confirm('Some subjects have no test questions yet and will score 0. Continue?'))return;
+drill={qs,si:0,qi:0,ans:qs.map(x=>x.q.map(()=>null)),end:Date.now()+72e5};tick=setInterval(()=>{if(!drill)return;const r=drill.end-Date.now();if(r<=0)return finishD();const e=$('#dt');if(e)e.textContent=new Date(r).toISOString().substr(11,8)},1000);render()}
+function drillView(){const d=drill,S=d.qs[d.si];if(!S.q.length){return`<div class="card"><h3>${S.s}</h3><p>No questions available.</p><button onclick="nextD()">Continue</button></div>`}const q=S.q[d.qi];
+return`<div class="card"><div class="row"><b>${S.s}</b><b id="dt" class="big" style="font-size:1.4em">2:00:00</b></div><p class="small">Q${d.qi+1}/${S.q.length} (of ${S.n} for this subject)</p><h3 style="font-family:Inter;-webkit-text-fill-color:var(--t)">${q[1]}</h3>${q[2].map((o,k)=>`<button class="opt" onclick="drill.ans[${d.si}][${d.qi}]=${k};nextQ()">${'ABCD'[k]}. ${o}</button>`).join('')}</div>`}
+function nextQ(){const d=drill;if(++d.qi>=d.qs[d.si].q.length)return nextD();render()}
+function nextD(){const d=drill;d.qi=0;if(++d.si>=d.qs.length)return finishD();render()}
+function finishD(){clearInterval(tick);const d=drill;drill=null;let tot=0;const rows=d.qs.map((x,i)=>{const c=x.q.filter((q,j)=>d.ans[i][j]===q[3]).length,sc=Math.round(100*c/Math.max(1,x.q.length));tot+=sc;return`<tr><td>${x.s}</td><td>${c}/${x.q.length}</td><td>${sc}/100</td></tr>`}).join('');
+me.results.push({date:new Date().toLocaleDateString(),total:tot});save();$('#app').innerHTML=`<div class="card"><h2>Final Score: ${tot}/400</h2><p>${(tot/4).toFixed(1)}%</p><table><tr><th>Subject</th><th>Correct</th><th>Score</th></tr>${rows}</table><button onclick="go('jamb')">Back</button></div>`+nav()}
+// ---------- memory / settings / terms ----------
+function mem(){return`<div class="card"><h2>This is what I remember about you</h2>${['Profile','Strengths','Weaknesses','Goals'].map(t=>`<div class="card"><b>${t}</b>${(me.mem||[]).map((m,i)=>m.t==t?`<p>${m.x} <button class="ghost" onclick="editM(${i})">Edit</button> <button class="red" onclick="delM(${i})">Delete</button></p>`:'').join('')||'<p class="small">Nothing yet.</p>'}</div>`).join('')}<button onclick="addM()">Add New Memory</button> <button class="ghost" onclick="chat=[];addM();">Create New Memory For New Chat</button></div>`}
+function addM(){const t=prompt('Type: Profile, Strengths, Weaknesses or Goals','Goals'),x=prompt('Memory:');if(t&&x){me.mem.push({t,x});save();render()}}
+function editM(i){const x=prompt('Edit memory:',me.mem[i].x);if(x){me.mem[i].x=x;save();render()}}function delM(i){me.mem.splice(i,1);save();render()}
+function set(){return`<div class="card"><h2>Settings</h2><input id="sn" value="${me.name}" placeholder="Name"><input id="sc2" value="${me.cls}" placeholder="Class"><input id="ss" value="${me.school||''}" placeholder="School"><select id="sl"><option>English</option><option>Pidgin</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option></select>
+<select id="sm">${['Funny','Strict','Friendly','Motherly','Coach'].map(m=>`<option ${me.mood==m?'selected':''}>${m}</option>`).join('')}</select><select id="sls"><option>Visual</option><option>Step-by-step</option><option>Stories</option></select><button onclick="me.name=$('#sn').value||me.name;me.cls=$('#sc2').value;me.school=$('#ss').value;me.mood=$('#sm').value;save();render()" style="width:100%">Save</button>
+<div class="row"><button class="ghost" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='light'?'':'light'">Dark/Light</button><button class="ghost" onclick="me.mem=[];save();render()">Delete All Memories</button><button class="ghost" onclick="go('terms')">Terms & Policy</button><button class="red" onclick="sessionStorage.clear();me=null;chat=[];route()">Log Out</button></div></div>`}
+function terms(){return`<div class="card"><h2>Terms & Policy</h2><ol>${TERMS.map(t=>`<li class="small" style="margin:6px 0">${t}</li>`).join('')}</ol></div>`}
+// ---------- subscription ----------
+function sub(){const a=active(me);return`<div class="card"><h2>Plans</h2>${me.req&&me.req.status!="approved"?`<p class="warn">Last request: ${me.req.status}${me.req.status=="pending"?" - waiting for admin approval":""}</p>`:""}${a?`<p class="cd">Your subscription ends in: ${cd(me)}</p><p>Chats left: ${left('c')}/${PL[me.plan].c} • Voice left: ${left('v')}/${PL[me.plan].v} • Pictures left: ${left('p')}/${PL[me.plan].p}</p>`:'<p>Free: JAMB Practice + Drill, 3 test messages. Chat/Voice/Camera locked after.</p>'}</div>
+<div class="card"><h3>NORMAL ₦2,500/month</h3><p class="small">60 chats • 10 voice • 20 pictures • 200 words/answer</p><button onclick="buy('N')">Pay ₦2,500</button></div>
+<div class="card"><h3>PREMIUM ₦5,000/month</h3><p class="small">120 chats • 20 voice • 40 pictures • 400 words • Career Map, Focus Mode, Future You, Emotional Teacher, Own Textbook, Debate, Real Life Lab, Learn By Teaching, Project Builder</p><button onclick="buy('P')">Pay ₦5,000</button></div>
+<div class="card"><h3>Extra Pack ₦500</h3><p class="small">10 extra chats (expires with your 30 days)</p><button onclick="buy('X')">Buy Extra Pack</button></div><p class="small">${PAY_INFO}</p>`}
+const PAY_INFO='Pay by bank transfer to: [ADD YOUR ACCOUNT DETAILS HERE], then tap a plan and enter your payment reference. The admin approves it.';
+function activate(u,k,src){if(k=='X')u.extra=(u.extra||0)+10;else{u.plan=k;u.start=Date.now();u.chats=u.voice=u.pics=0;u.extra=0}u.subs=(u.subs||[]).concat({plan:k,date:Date.now(),src,amt:src=='gift'?0:(k=='X'?500:PL[k].price)})}
+async function buy(k){chk();const a=active(me);
+if(me.req&&me.req.status=='pending')return alert('You already have a request waiting for admin approval.');
+if(k=='X'){if(!a)return alert('Subscribe to Normal or Premium first.')}
+else if(a&&me.plan==k)return alert(left('c')<=0?'You have finished your chats, wait for your renewal date. You can buy an Extra Pack.':'You already have an active '+PL[k].n+' plan. You can renew when it ends.');
+else if(a&&me.plan=='P'&&k=='N')return alert('You cannot buy Normal and Premium at the same time. Wait for Premium to end.');
+else if(a&&me.plan=='N'&&k=='P'&&!confirm('Upgrade? Normal is cancelled when approved and Premium starts from zero.'))return;
+const ref=prompt('After paying, type your payment reference or the name on the transfer:');if(!ref)return;
+me.req={plan:k,ref,date:Date.now(),status:'pending'};await save();render()}
+async function sync(){const e=me&&me.email;await load();me=D.users.find(u=>u.email===e)||me}
+// ---------- admin ----------
+let adm=false,aq='';
+async function admin(){$('#app').innerHTML=adm?'<div class="spin"></div>':`<div class="card"><h2>Admin</h2><input id="ap" type="password" placeholder="Password"><button onclick="if($('#ap').value==='5154'){adm=true;admin()}else alert('Wrong password.')">Enter</button></div>`;if(!adm)return;await load();adminView()}
+function decide(e,ok){const u=D.users.find(x=>x.email===e);if(!u||!u.req)return;if(ok){if(u.req.plan=='X'&&!active(u))return alert('No active plan for an Extra Pack.');activate(u,u.req.plan,'paid');u.req.status='approved'}else u.req.status='declined';save().then(adminView)}
+function gift(){const u=D.users.find(x=>x.email===$('#gu').value),k=$('#gp').value;if(!u)return alert('Pick a user.');if(k=='X'&&!active(u))return alert('Extra Pack needs an active plan.');activate(u,k,'gift');save().then(()=>{alert('Gift sent to '+u.name);adminView()})}
+function cancelSub(e){const u=D.users.find(x=>x.email===e);if(u&&confirm('Cancel this subscription?')){u.plan=null;u.extra=0;save().then(adminView)}}
+function adminView(){const U=D.users.slice().reverse().filter(u=>[u.name,u.email,u.phone].join(' ').toLowerCase().includes(aq)),T=D.tokenUsage,L=D.settings,iu=T.reduce((s,x)=>s+(x.inputTokens||0),0),ou=T.reduce((s,x)=>s+(x.outputTokens||0),0),usd=T.reduce((s,x)=>s+cost(x),0),td=new Date().toDateString(),tt=T.filter(x=>new Date(x.date).toDateString()==td).reduce((s,x)=>s+(x.totalTokens||0),0),low=L.inputLimit-iu<2e5||L.outputLimit-ou<2e5;
+const paid=D.users.filter(active),pend=D.users.filter(u=>u.req&&u.req.status=='pending'),fd=t=>new Date(t).toLocaleDateString(),pn={N:'Normal',P:'Premium',X:'Extra Pack'};
+$('#app').innerHTML=`<div class="card"><h2>Admin Board</h2><div class="row"><div>Users<div class="big">${D.users.length}</div></div><div>Paid<div class="big">${paid.length}</div></div><div>Pending<div class="big">${pend.length}</div></div></div><div class="row"><button onclick="admin()">Refresh</button><button class="ghost" onclick="adm=false;location.hash='';route()">Exit Admin</button></div></div>
+<div class="card"><h3>Subscription Requests</h3>${pend.map(u=>`<div class="card"><b>${u.name}</b> • ${u.phone}<br><span class="small">${u.email}<br>Plan: ${pn[u.req.plan]} • Ref: ${u.req.ref} • ${fd(u.req.date)}</span><div class="row"><button onclick="decide('${u.email}',true)">Accept</button><button class="red" onclick="decide('${u.email}',false)">Decline</button></div></div>`).join('')||'<p class="small">No pending requests.</p>'}</div>
+<div class="card"><h3>Gift Subscription</h3><select id="gu">${D.users.map(u=>`<option value="${u.email}">${u.name} (${u.email})</option>`).join('')}</select><select id="gp"><option value="N">Normal (30 days)</option><option value="P">Premium (30 days)</option><option value="X">Extra Pack (+10 chats)</option></select><button onclick="gift()" style="width:100%">Send Gift</button></div>
+<div class="card"><h3>Paid Users</h3><table><tr><th>Name</th><th>Email</th><th>Number</th><th>Plan</th><th>Started</th><th>Ends</th><th>Chats</th><th>Voice</th><th>Pics</th><th>Source</th><th></th></tr>${paid.map(u=>{const p=PL[u.plan];return`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.phone}</td><td>${p.n}</td><td>${fd(u.start)}</td><td>${fd(u.start+30*864e5)}</td><td>${p.c+(u.extra||0)-u.chats}/${p.c}</td><td>${p.v-u.voice}/${p.v}</td><td>${p.p-u.pics}/${p.p}</td><td>${(u.subs||[]).slice(-1).map(s=>s.src)[0]||'paid'}</td><td><button class="red" onclick="cancelSub('${u.email}')">Cancel</button></td></tr>`}).join('')||'<tr><td>No paid users yet</td></tr>'}</table></div>
+<div class="card"><h3>Token Balance</h3>${low?'<div class="warn">Tokens are almost finished. Please buy again.</div>':''}<p>Input used: ${iu} • remaining: ${L.inputLimit-iu}<br>Output used: ${ou} • remaining: ${L.outputLimit-ou}<br>Tokens today: ${tt}<br>Total cost: $${usd.toFixed(4)} • ₦${(usd*1500).toFixed(2)}</p><p class="small">Errors logged: ${T.filter(x=>x.error).length}</p></div>
+<div class="card"><h3>Registered Users</h3><input placeholder="Search name, email or number" value="${aq}" oninput="aq=this.value.toLowerCase();adminView();this.focus()"><table><tr><th>Name</th><th>Email</th><th>Number</th><th>Password</th><th>Class</th><th>Registered</th></tr>${U.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.phone}</td><td>${u.password}</td><td>${u.cls||''}</td><td>${(u.date||'').slice(0,10)}</td></tr>`).join('')}</table></div>`}
+boot();
+</script></body></html>
